@@ -516,10 +516,7 @@ def test_unverified_reminder_action_mixin_action_class(
     assert mock_client.verification_reminders.call_count == 1
     assert mock_client.verification_reminders.call_args == mock.call(
         {
-            'data': {
-                'email_address': 'test@test.com',
-                'deletion_date': dtm
-            },
+            'data': {'email_address': 'test@test.com', 'deletion_date': dtm},
             'meta': {
                 'action_name': 'verification-reminders',
                 'form_url': '/the/form/',
@@ -527,7 +524,7 @@ def test_unverified_reminder_action_mixin_action_class(
                 'spam_control': {},
                 'template_id': '123456',
                 'funnel_steps': ['one', 'two'],
-                'ingress_url': 'example.com'
-            }
+                'ingress_url': 'example.com',
+            },
         }
     )

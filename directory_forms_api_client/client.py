@@ -8,7 +8,6 @@ from directory_forms_api_client import __version__
 
 
 class APIFormsClient(AbstractAPIClient):
-
     endpoints: ClassVar[dict[str, str]] = {
         # API V1 endpoints
         'ping': 'api/healthcheck/ping/',

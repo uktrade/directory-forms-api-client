@@ -6,7 +6,6 @@ from tests import basic_authenticator, stub_request
 
 
 class APIFormsClientTest(TestCase):
-
     def setUp(self):
         self.client = APIFormsClient(
             base_url='https://forms.com',

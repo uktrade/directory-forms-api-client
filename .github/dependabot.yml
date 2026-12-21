@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # Runtime dependencies in setup.py. Dev/test tooling in pyproject.toml
+  # [dependency-groups] is intentionally unpinned, so it won't generate PRs.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  # Lint/format tool versions (ruff etc.) are pinned only here.
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit-hooks:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

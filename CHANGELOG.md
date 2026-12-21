@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.0.0](https://pypi.org/project/directory-forms-api-client/9.0.0/) (2026-12-21)
+[Full Changelog](http://github.com/uktrade/directory-forms-api-client/pull/64)
+- Remove the `[test]` extra; dev/test tooling moved to unpinned PEP 735 dependency groups (`pip install -e . --group dev`)
+- Remove unused tooling (flake8, GitPython, pytest-codecov, pre-commit-hooks, setuptools, wheel) and stale black/isort config
+- Single-source ruff version in `.pre-commit-config.yaml` (configured to match previous black style); CI now also checks formatting
+- Add grouped Dependabot config
+
 ## [8.0.0](https://pypi.org/project/directory-forms-api-client/8.0.0/) (2026-04-17)
 [Full Changelog](http://github.com/uktrade/directory-forms-api-client/pull/61)
 

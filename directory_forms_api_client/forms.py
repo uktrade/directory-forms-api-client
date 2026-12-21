@@ -4,7 +4,6 @@ from directory_forms_api_client import actions
 
 
 class AbstractActionMixin:
-
     @property
     def action_class(self):
         raise NotImplementedError
