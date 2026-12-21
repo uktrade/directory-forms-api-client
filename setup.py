@@ -1,6 +1,7 @@
 """
 Directory Forms API client
 """
+
 from setuptools import find_packages, setup
 
 with open("README.md", encoding="utf-8") as f:
@@ -21,25 +22,6 @@ setup(
     install_requires=[
         'directory_client_core>=7.2.12,<8.0.0',
     ],
-    extras_require={
-        'test': [
-            'django>=4.2.10,<6.0',
-            'flake8',
-            'pytest-codecov',
-            'pytest-cov',
-            'GitPython',
-            'pytest-django==3.10.0',
-            'pytest',
-            'requests>=2.22.0,<3.0.0',
-            'requests_mock==1.8.0',
-            'setuptools',
-            'twine',
-            'wheel>=0.34.2,<1.0.0',
-            'ruff==0.16.1',
-            'pre-commit-hooks==6.0.0',
-            'psycopg2',
-        ]
-    },
     classifiers=[
         'Development Status :: 5 - Production/Stable',
         'Environment :: Web Environment',

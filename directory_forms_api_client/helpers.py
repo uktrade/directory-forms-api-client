@@ -9,7 +9,6 @@ class SpamControl(dict):
 
 
 class FormSession:
-
     KEY_INGRESS_URL = 'DIRECTORY_API_FORMS_INGRESS_URL'
     KEY_FUNNEL_STEPS = 'DIRECTORY_API_FORMS_FUNNEL_STEPS'
 

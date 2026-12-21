@@ -1,30 +1,31 @@
-[tool.black]
-line-length = 120
-skip-string-normalization = true
-target-version = ['py39']
-include = '\.pyi?$'
-exclude = '''
-(
-  /(
-      \.eggs         # exclude a few common directories in the
-    | \.git          # root of the project
-    | \.circleci
-    | \.pytest_cache
-    | \.venv
-    | \.vscode
-    | build
-    | directory_api_client.egg-info
-    | dist
-    | venv
-  )/
-  | manage.py       # also separately exclude a file in the root of the project
-)
-'''
+# Development-only dependencies (PEP 735). These are not part of the published
+# package metadata, so changing them never requires a release.
+# Install with: pip install -e . --group dev   (pip >= 25.1)
+# Lint/format tool versions are pinned in .pre-commit-config.yaml only.
+[dependency-groups]
+test = [
+  "django>=4.2.10,<6.0",
+  "psycopg[binary]",  # tests import django.contrib.postgres
+  "pytest",
+  "pytest-cov",
+  "pytest-django",
+  "requests>=2.22.0,<3.0.0",
+  "requests-mock",
+]
+lint = [
+  "pre-commit",
+]
+release = [
+  "build",
+  "twine",
+]
+dev = [
+  { include-group = "test" },
+  { include-group = "lint" },
+]
 
-[tool.isort]
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
-line_length = 120
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "preserve"

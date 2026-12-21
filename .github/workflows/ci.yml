@@ -35,10 +35,13 @@ jobs:
         - name: Install dependencies
           run: |
             pip install --upgrade pip
-            pip install -e .[test]
+            pip install -e . --group dev
 
+        # Runs ruff at the version pinned in .pre-commit-config.yaml
         - name: Lint with ruff
-          run: ruff check .
+          run: |
+            pre-commit run ruff-check --all-files --show-diff-on-failure
+            pre-commit run ruff-format --all-files --show-diff-on-failure
         
         - name: Run pytest
           run: pytest --junitxml=test-reports/junit.xml --cov-config=.coveragerc --cov-report=xml --cov=.

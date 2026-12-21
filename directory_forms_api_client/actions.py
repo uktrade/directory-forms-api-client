@@ -4,7 +4,6 @@ from directory_forms_api_client.client import get_forms_api_client
 
 
 class AbstractAction(abc.ABC):
-
     def __init__(self, form_url, client=None, form_session=None, sender=None, spam_control=None):
         if client is None:
             client = get_forms_api_client()

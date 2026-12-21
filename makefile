@@ -5,10 +5,11 @@ clean:
 	-find . -type d -name "__pycache__" -delete
 
 test_requirements:
-	pip install -e .[test]
+	pip install -e . --group dev
 
-flake8:
-	flake8 . --exclude=.venv --max-line-length=120
+lint:
+	pre-commit run ruff-check --all-files
+	pre-commit run ruff-format --all-files
 
 pytest:
 	pytest . $(pytest_args) --capture=no --last-failed -vv
@@ -19,14 +20,20 @@ pytest_codecov:
 		--cov-config=.coveragerc \
 		--cov-report=term \
 		--cov=. \
-		--codecov \
 		$(ARGUMENTS)
 
-test: flake8 pytest_codecov
+test: lint pytest_codecov
 
 publish:
+	pip install --group release
 	rm -rf build dist; \
-	python setup.py bdist_wheel; \
+	python -m build; \
 	twine upload --username $$DIRECTORY_PYPI_USERNAME --password $$DIRECTORY_PYPI_PASSWORD dist/*
 
-.PHONY: build clean flake8 pytest test publish
+# ruff version is pinned in .pre-commit-config.yaml
+autoformat:
+	pre-commit run ruff-format --all-files || true
+
+checks: lint
+
+.PHONY: build clean test_requirements lint pytest test publish autoformat checks
